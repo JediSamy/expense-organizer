@@ -1,0 +1,50 @@
+# ---- Personal data: NEVER commit real financial data ----
+Claude Reference/
+data/private/
+*.xlsx
+*.xls
+*.csv
+!backend/**/fixtures/**/*.csv
+!backend/**/tests/**/*.xlsx
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+.claude/settings.local.json
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+staticfiles/
+media/
+celerybeat-schedule*
+
+# ---- Node / frontend / mobile ----
+node_modules/
+dist/
+build/
+.expo/
+*.tsbuildinfo
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ---- Misc ----
+Prompt.txt

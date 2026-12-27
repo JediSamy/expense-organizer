@@ -1,0 +1,39 @@
+# Development infrastructure: Postgres + Redis only.
+# The Django app runs on your machine (uv run ...) so you get fast reloads and easy debugging.
+# Usage (from repo root): docker compose -f infra/compose.dev.yml --env-file .env up -d
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: expense-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-expense}
+      POSTGRES_USER: ${POSTGRES_USER:-expense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-expense}
+    ports:
+      - "127.0.0.1:5432:5432"   # bind to localhost only, not to your whole network
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # named volume: data survives `docker compose down`
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: expense-redis
+    command: ["redis-server", "--appendonly", "yes"]   # persist to disk (AOF)
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  redisdata:
